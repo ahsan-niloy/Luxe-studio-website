@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+import { nav, site } from "../data/site.js";
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const current = (href) => (path === href || (href === "/portfolio/" && path.startsWith("/our-work/")) ? "page" : undefined);
+---
+<header class:list={["site-header", overlay && "site-header--overlay on-image"]}>
+  <nav class:list={["site-nav container", overlay && "site-nav--on-image"]} aria-label="Main">
+    <a class="site-nav__brand" href="/">
+      <svg class="site-nav__logo" role="img" aria-label="Luxe Studios, home" viewBox="0 0 80 80"><use href="/icons.svg#logo-badge"></use></svg>
+    </a>
+    <ul class="site-nav__links">
+      {nav.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+    </ul>
+    <a class="btn btn--primary" href="/contact-us/#inquiry">Check availability</a>
+    <button class="site-nav__menu" type="button" data-menu-open aria-haspopup="dialog" aria-label="Open menu"><Icon name="menu" /></button>
+  </nav>
+</header>
+
+<dialog class="site-menu" data-menu aria-label="Menu">
+  <div class="site-menu__top">
+    <a href="/"><svg class="site-nav__logo" role="img" aria-label="Luxe Studios, home" viewBox="0 0 80 80"><use href="/icons.svg#logo-badge"></use></svg></a>
+    <button class="site-nav__menu" type="button" data-menu-close aria-label="Close menu"><Icon name="close" /></button>
+  </div>
+  <ul class="site-menu__links">
+    <li><a href="/" aria-current={current("/")}>Home</a></li>
+    {nav.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+  </ul>
+  <a class="btn btn--primary btn--lg btn--block" href="/contact-us/#inquiry" data-menu-close>Check availability</a>
+</dialog>

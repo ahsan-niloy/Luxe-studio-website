@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import SectionHeading from "./SectionHeading.astro";
+import { photo, widthsFor, QUALITY } from "../data/images.js";
+const steps = [
+  { pick: ["renil-cathrine", "K_T00522"], title: "Say hello", text: "Send your date and venue, or book a call. We talk through your day and the shots you care about." },
+  { pick: ["sachin-shivani", "K_T03379"], title: "Reserve your date", text: "A signed contract and a 50% deposit hold the day. The balance is due 3 days before the event." },
+  { pick: ["sachin-shivani", "K_T03518"], title: "The day", text: "One of us on photographs, one on film, so both are looked after at once." },
+  { pick: ["anmol", "anmol14"], title: "Your gallery", text: "Edited photos and video are delivered within 6 weeks of the event." },
+];
+---
+<section class="section container stack">
+  <SectionHeading title="From hello to your gallery" backdrop="How it works" />
+  <ol class="steps">
+    {steps.map((s, i) => {
+      const p = photo(...s.pick);
+      return (
+        <li>
+          <Image src={p.src} alt={p.alt} widths={widthsFor(p.src)} quality={QUALITY} sizes="(max-width: 640px) 140vw, (max-width: 1024px) 70vw, 36vw" />
+          <span class="steps__num" aria-hidden="true">{i + 1}</span>
+          <h3 class="t-h4">{s.title}</h3>
+          <p class="t-secondary">{s.text}</p>
+        </li>
+      );
+    })}
+  </ol>
+</section>

@@ -1,0 +1,38 @@
+---
+import { nav, site } from "../data/site.js";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container site-footer__top">
+    <div class="site-footer__brand">
+      <svg class="site-footer__logo" role="img" aria-label="Luxe Studios" viewBox="0 0 80 80"><use href="/icons.svg#logo-badge"></use></svg>
+      <p>Wedding photography and film. Based in {site.city}, serving all of {site.serves}.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>{nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`}>Email us</a></li>
+        {site.whatsapp && <li><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a></li>}
+      </ul>
+    </div>
+    <div>
+      <h3>Follow</h3>
+      <ul>
+        <li><a href={site.instagram} rel="noopener" target="_blank">Instagram</a></li>
+        <li><a href={site.facebook} rel="noopener" target="_blank">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container">
+    <div class="site-footer__bottom">
+      <span>© {year} {site.name}. All rights reserved.</span>
+      <span><a href="/terms-and-conditions/">Terms</a> · <a href="/privacy-policy/">Privacy</a></span>
+    </div>
+  </div>
+  <span class="wordmark" aria-hidden="true">Luxe Studios</span>
+</footer>

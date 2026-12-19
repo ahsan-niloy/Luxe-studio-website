@@ -1,47 +1,41 @@
 ---
+import { widthsFor, QUALITY } from "../data/images.js";
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import AboutUs from "../components/aboutUs-page/AboutUs";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import ContactUs from "../components/home-page/ContactUs";
-import siteData from "../data/siteData.json";
-import jsonLDGenerator from "../js/jsonLD";
-
-// SEO Metadata
-const seoTitle = "About Us - Luxe Studios | Wedding & Event Photography";
-const seoDescription = "Meet the talented team behind Luxe Studios. Learn about our passion for wedding photography and videography, and how we bring your moments to life.";
-const seoImage = "/assets/luxe-studios-banner.jpg";
-const seoURL = import.meta.env.SITE + "/about-us";
-
-// JSON-LD Structured Data for Organization
-const jsonLD = jsonLDGenerator({
-  type: "Organization",
-  name: "Luxe Studios",
-  url: seoURL,
-  logo: "/assets/final-logo.svg",
-  description: seoDescription,
-  founders: [
-    {
-      "@type": "Person",
-      "name": "Ahsan Habib Niloy",
-      "jobTitle": "Lead Photographer & Co-Founder",
-      "image": "/assets/about-us-Ahsan.jpg",
-      "description": "A passionate photographer with 4 years of experience, dedicated to capturing love stories through stunning visuals.",
-    },
-    {
-      "@type": "Person",
-      "name": "Tharoushan Kandarajah",
-      "jobTitle": "Lead Videographer & Co-Founder",
-      "image": "/assets/about-us-tharu.jpg",
-      "description": "A skilled videographer with 6 years of experience, specializing in wedding films that beautifully narrate your love story.",
-    }
-  ]
-});
+import PageHero from "../components/PageHero.astro";
+import Band from "../components/Band.astro";
+import Process from "../components/Process.astro";
+import Areas from "../components/Areas.astro";
+import Cta from "../components/Cta.astro";
+import lake from "../assets/photos/lake-aerial.jpg";
+import ahsan from "../assets/photos/ahsan.jpg";
+import tharoushan from "../assets/photos/tharoushan.jpg";
 ---
-
-<Layout title={seoTitle} description={seoDescription} image={seoImage} url={seoURL} jsonLD={jsonLD}>
-  <Navbar client:load />
-  <AboutUs client:load />
-  <ContactUs client:load />
-  <Footer />
+<Layout title="About Our Kamloops Photo & Video Team | Luxe Studios" description="Meet Ahsan Habib Niloy and Tharoushan Kandarajah, the photographer and videographer behind Luxe Studios in Kamloops, BC." image={lake}>
+  <PageHero image={lake} title="Every moment is a story waiting to be told" />
+  <section class="section container">
+    <p class="lede">At Luxe Studios we capture your most cherished memories with elegance and artistry. Our passion is documenting love, joy and the beauty of each celebration, so your day is remembered in stunning detail.</p>
+  </section>
+  <section class="section container stack">
+    <div class="feature">
+      <Image src={ahsan} alt="Ahsan Habib Niloy, lead photographer" widths={widthsFor(ahsan)} quality={QUALITY} sizes="(max-width: 768px) 90vw, 40vw" />
+      <div class="feature__body">
+        <h2 class="t-h2">Ahsan Habib Niloy</h2>
+        <span class="chip">Lead photographer and co-founder</span>
+        <p class="lede">With 4 years of experience in photography, my journey behind the camera has been incredibly rewarding. I’ve poured my creativity and dedication into every project, driven by my love for storytelling. What began as a simple passion has blossomed into Luxe Studios, where I combine my technical skills with a personal touch in every wedding I capture.</p>
+      </div>
+    </div>
+    <div class="feature">
+      <Image src={tharoushan} alt="Tharoushan Kandarajah, lead videographer" widths={widthsFor(tharoushan)} quality={QUALITY} sizes="(max-width: 768px) 90vw, 40vw" />
+      <div class="feature__body">
+        <h2 class="t-h2">Tharoushan Kandarajah</h2>
+        <span class="chip">Lead videographer and co-founder</span>
+        <p class="lede">I have a true passion for capturing the magic of weddings through film. Getting to know couples and helping them feel at ease is important to me, as I want their genuine moments to shine through in every video. With 6 years of experience and a creative eye for storytelling, I strive to beautifully narrate your love story, from the heartfelt vows to the joyful dance floor.</p>
+      </div>
+    </div>
+  </section>
+  <Band pick={["sachin-shivani", "K_T05524"]} line="We want you to feel at ease, so the real moments show" />
+  <Process />
+  <Areas />
+  <Cta title="Reserve a spot for your day" />
 </Layout>

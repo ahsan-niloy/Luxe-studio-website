@@ -1,46 +1,25 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import ContactUsElement from "../components/home-page/ContactUs";
-import PhotoHeader from "../../src/components/PhotoHeader";
-import BookCall from "../components/contact-us/BookCall";
-import Faq from "../components/home-page/Faq";
-import siteData from "../data/siteData.json";
-import jsonLDGenerator from "../js/jsonLD";
-
-// SEO Metadata
-const seoTitle = "Contact Us - Luxe Studios | Book Your Photography Session";
-const seoDescription = "Get in touch with Luxe Studios for premium wedding photography and videography. Schedule a consultation and start planning your special day.";
-const seoImage = "/assets/luxe-studios-banner.jpg";
-const seoURL = import.meta.env.SITE + "/contact-us";
-
-// JSON-LD Structured Data for Contact Page
-const jsonLD = jsonLDGenerator({
-  type: "ContactPage",
-  name: "Luxe Studios Contact Page",
-  url: seoURL,
-  description: seoDescription,
-  contactPoint: {
-    "@type": "ContactPoint",
-    "telephone": "+1 123-456-7890",
-    "contactType": "Customer Service",
-    "areaServed": "Worldwide",
-    "availableLanguage": ["English"]
-  }
-});
+import SectionHeading from "../components/SectionHeading.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import Faq from "../components/Faq.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site.js";
 ---
-
-<Layout title={seoTitle} description={seoDescription} image={seoImage} url={seoURL} jsonLD={jsonLD}>
-    <Navbar client:load />
-    <PhotoHeader image="/assets/portfolio-cover-2.jpg">
-        <h1 class="text-[2rem] leading-10 md:text-[5rem] md:bottom-6 text-white absolute bottom-0 px-[5vw] md:px-[10vw]">
-            The magic starts here
-        </h1>
-    </PhotoHeader>
-    <BookCall />
-    <ContactUsElement client:idle/>
-    <Faq client:idle/>
-    <div class="h-[100px]"></div>
-    <Footer />
+<Layout title="Check Your Date: Kamloops Wedding Photo & Video | Luxe Studios" description="Send Luxe Studios your wedding or event details, call +1 672-833-0055 or book a call. Photography and film across BC and Alberta." stickyCta={false}>
+  <section class="section container" id="inquiry">
+    <div class="split">
+      <div class="stack">
+        <SectionHeading title="Tell us about your day" backdrop="Hello" level={1} intro="Send the details and we will reply about your date." />
+        <ul class="ticks">
+          <li><Icon name="mail" /><a class="link" href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><Icon name="message" /><a class="link" href={site.phoneHref}>{site.phone}</a></li>
+          <li><Icon name="calendar" /><a class="link" href={site.booking} target="_blank" rel="noopener">Book a call</a></li>
+          <li><Icon name="map-pin" />Based in {site.city}, serving {site.serves}</li>
+        </ul>
+      </div>
+      <InquiryForm />
+    </div>
+  </section>
+  <Faq />
 </Layout>

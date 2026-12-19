@@ -1,0 +1,15 @@
+---
+import Icon from "./Icon.astro";
+import { site } from "../data/site.js";
+const { title = "Is your date open?" } = Astro.props;
+---
+<section class="section container">
+  <div class="cta on-brand">
+    <h2 class="t-h2">{title}</h2>
+    <p class="t-body-lg">Tell us when and where. We travel all around {site.serves}, and popular summer weekends book 9-12 months ahead.</p>
+    <div class="actions actions--center">
+      <a class="btn btn--secondary btn--lg" href="/contact-us/#inquiry">Check availability</a>
+      <a class="btn btn--ghost btn--lg cta__ghost" href={site.booking} target="_blank" rel="noopener"><Icon name="calendar" />Book a call</a>
+    </div>
+  </div>
+</section>

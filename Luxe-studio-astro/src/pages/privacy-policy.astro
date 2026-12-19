@@ -1,32 +1,124 @@
 ---
-import PrivacyPolicyContent from "../components/legal-page/PrivacyPolicy";
 import Layout from "../layouts/Layout.astro";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import Faq from "../components/home-page/Faq";
-import ContactUsElement from "../components/home-page/ContactUs";
-import siteData from "../data/siteData.json";
-import jsonLDGenerator from "../js/jsonLD";
-
-// SEO Metadata
-const seoTitle = "Privacy Policy - Luxe Studios";
-const seoDescription = "Read Luxe Studios' Privacy Policy to learn how we handle personal data, protect your information, and comply with privacy laws.";
-const seoImage = "/assets/luxe-studios-banner.jpg"; // Update with an appropriate image if available
-const seoURL = import.meta.env.SITE + "/privacy-policy";
-
-// JSON-LD Structured Data for Privacy Policy Page
-const jsonLD = jsonLDGenerator({
-  type: "WebPage",
-  name: "Privacy Policy - Luxe Studios",
-  url: seoURL,
-  description: seoDescription
-});
 ---
+<Layout title="Privacy Policy | Luxe Studios" description="How Luxe Studios collects and uses your information.">
+  <section class="section container">
+    <div class="prose">
+      <h1 class="t-h1">Privacy Policy</h1>
+      <p class="t-secondary">Last updated: December 18, 2026</p>
+      <section>
+        <h2>1. Introduction</h2>
+        <p>
+          Luxe Studios respects your privacy and is committed to protecting your
+          personal data. This Privacy Policy outlines how we collect, use, and
+          safeguard your information when you use our website and services.
+        </p>
+      </section>
 
-<Layout title={seoTitle} description={seoDescription} image={seoImage} url={seoURL} jsonLD={jsonLD}>
-  <Navbar client:load />
-  <PrivacyPolicyContent />
-  <Faq client:idle />
-  <ContactUsElement client:idle />
-  <Footer />
+      <section>
+        <h2>
+          2. Information We Collect
+        </h2>
+        <h3>2.1 Personal Information</h3>
+        <p>
+          When you book a service or contact us,
+          we may collect the following details:
+        </p>
+        <ul>
+          <li>Name</li>
+          <li>Email address</li>
+          <li>Phone number</li>
+          <li>Event date, venue or city, budget and other details you send in our inquiry form</li>
+        </ul>
+
+        <h3>
+          2.2 Non-Personal Information
+        </h3>
+        <p>
+          We may also collect anonymous data such as browser type, device
+          information, and usage analytics to improve our services.
+        </p>
+      </section>
+
+      <section>
+        <h2>
+          3. How We Use Your Information
+        </h2>
+        <p>We use the collected data to:</p>
+        <ul>
+          <li>Process bookings and payments</li>
+          <li>Communicate with you regarding your services</li>
+          <li>Improve our website and customer experience</li>
+          <li>Send marketing promotions (you can opt out anytime)</li>
+          <li>Comply with legal obligations</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>
+          4. Sharing of Information
+        </h2>
+        <p>
+          We do not sell or rent your personal data. However, we may share your
+          information with:
+        </p>
+        <ul>
+          <li>Payment processors to complete transactions</li>
+          <li>Service providers assisting in operations</li>
+          <li>Legal authorities when required by law</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Data Security</h2>
+        <p>
+          We take reasonable measures to protect your data from unauthorized
+          access, alteration, or disclosure. However, no method of transmission
+          over the internet is 100% secure.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Your Rights</h2>
+        <p>You have the right to:</p>
+        <ul>
+          <li>Access, correct, or delete your personal data</li>
+          <li>Withdraw consent for marketing communications</li>
+          <li>Request a copy of the data we hold about you</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. Cookies & Tracking</h2>
+        <p>
+          We use cookies and similar tracking technologies to enhance your
+          browsing experience. This site uses Google Tag Manager, which may load analytics and advertising tools such as the Meta (Facebook) Pixel. Those providers may receive information about your visit. Details you send through our inquiry form are stored in HubSpot, the customer relationship system we use to reply to you. You can adjust your browser settings to disable
+          cookies.
+        </p>
+      </section>
+
+      <section>
+        <h2>
+          8. Changes to This Policy
+        </h2>
+        <p>
+          We may update this Privacy Policy from time to time. Any changes will
+          be posted on this page with the updated date.
+        </p>
+      </section>
+
+      <section>
+        <h2>9. Contact Information</h2>
+        <p>
+          If you have any questions or concerns regarding this Privacy Policy,
+          please contact us at:
+        </p>
+        <ul>
+          <li>Email: <a class="link" href="mailto:info@luxestudios.ca">info@luxestudios.ca</a></li>
+          <li>Phone: +1 672-833-0055</li>
+          <li>Website: luxestudios.ca</li>
+        </ul>
+      </section>
+    </div>
+  </section>
 </Layout>

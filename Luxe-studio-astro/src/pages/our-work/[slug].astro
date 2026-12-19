@@ -1,0 +1,41 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import WorkCard from "../../components/WorkCard.astro";
+import PhotoWall from "../../components/PhotoWall.astro";
+import Testimonials from "../../components/Testimonials.astro";
+import Cta from "../../components/Cta.astro";
+import Icon from "../../components/Icon.astro";
+import { published, galleryPhotos, coverOf } from "../../data/images.js";
+
+export function getStaticPaths() {
+  return published.map((gallery) => ({ params: { slug: gallery.slug }, props: { gallery } }));
+}
+
+const { gallery } = Astro.props;
+const photos = galleryPhotos(gallery);
+const others = published.filter((g) => g.slug !== gallery.slug).slice(0, 3);
+const jsonLd = [{ "@context": "https://schema.org", "@type": "ImageGallery", name: `${gallery.name}, ${gallery.location}`, url: new URL(Astro.url.pathname, Astro.site).href, description: gallery.summary }];
+---
+<Layout title={`${gallery.name}: ${gallery.type} in ${gallery.location} | Luxe Studios`} description={`${gallery.summary} Photographed by Luxe Studios.`} image={coverOf(gallery).src} jsonLd={jsonLd}>
+  <section class="section container stack">
+    <div class="split">
+      <div class="stack">
+        <a class="link" href="/portfolio/">All galleries</a>
+        <SectionHeading title={gallery.name} backdrop={gallery.type.split(" ")[0]} level={1} />
+        <p class="actions">
+          <span class="chip"><Icon name="map-pin" />{gallery.location}</span>
+          <span class="chip chip--neutral">{gallery.type}</span>
+        </p>
+      </div>
+      <p class="lede">{gallery.story}</p>
+    </div>
+    <PhotoWall photos={photos} />
+  </section>
+  <Testimonials />
+  <section class="section container stack">
+    <SectionHeading title="More stories" backdrop="Stories" />
+    <div class="cards">{others.map((g) => <WorkCard gallery={g} />)}</div>
+  </section>
+  <Cta title="Planning something like this?" />
+</Layout>

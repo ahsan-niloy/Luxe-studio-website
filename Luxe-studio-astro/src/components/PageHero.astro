@@ -1,0 +1,12 @@
+---
+import { widthsFor, QUALITY } from "../data/images.js";
+import { Image } from "astro:assets";
+const { image, title, intro = "", position = "center" } = Astro.props;
+---
+<section class="page-hero on-image">
+  <Image src={image} alt="" widths={widthsFor(image)} quality={QUALITY} sizes="100vw" loading="eager" fetchpriority="high" style={`object-position:${position}`} />
+  <div class="container page-hero__body">
+    <h1 class="t-h1">{title}</h1>
+    {intro && <p class="t-body-lg">{intro}</p>}
+  </div>
+</section>

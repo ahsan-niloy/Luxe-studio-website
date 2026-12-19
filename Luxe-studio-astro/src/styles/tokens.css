@@ -1,0 +1,326 @@
+/*
+  Luxe Studios design tokens, version 2.0 (December 2026)
+  ---------------------------------------------------------------
+  Three layers:
+    1. Primitives (--olive-*, --stone-*, ...): raw values. Never use them in components.
+    2. Semantic tokens (--color-*, --text-*, --space-*, --radius-*): what components use.
+    3. Component styles live in components.css and only read semantic tokens.
+
+  Responsive values are fluid. Each clamp() scales in a straight line from the
+  Mobile value at a 375px viewport to the Desktop value at 1440px. The middle
+  number in each comment is what a 768px tablet gets.
+*/
+
+/* ---------- Fonts (self-hosted, ITF Free Font License) ---------- */
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- 1. Primitives ---------- */
+
+  /* Olive: the brand hue. 500 is the original #717342. */
+  --olive-50: #f5f5ec;
+  --olive-100: #ebecd9;
+  --olive-200: #d7d9b4;
+  --olive-300: #bcbe8a;
+  --olive-400: #979a5e;
+  --olive-500: #717342;
+  --olive-600: #5d5f36;
+  --olive-700: #4a4b2c;
+  --olive-800: #383922;
+  --olive-900: #272818;
+  --olive-950: #17180e;
+
+  /* Stone: warm neutrals mixed from olive and linen, so greys never turn cold
+     next to skin tones. 100 is the original linen page colour #F0EEE8. */
+  --stone-0: #ffffff;
+  --stone-50: #f8f7f3;
+  --stone-100: #f0eee8;
+  --stone-200: #e5e2d9;
+  --stone-300: #cac9b6;
+  --stone-400: #adac9c;
+  --stone-500: #858478;
+  --stone-600: #66655c;
+  --stone-700: #4b4a43;
+  --stone-800: #33322d;
+  --stone-900: #1f1f1b;
+  --stone-950: #121210;
+
+  /* Feedback hues, tuned to sit beside olive */
+  --green-100: #e7efdd;
+  --green-500: #7da258;
+  --green-700: #4a6b32;
+  --red-100: #f6e3e0;
+  --red-500: #bd4646;
+  --red-700: #9a3434;
+  --amber-100: #f6ebd3;
+  --amber-500: #c9962e;
+  --amber-700: #85611a;
+
+  /* Alpha (ink is stone-950) */
+  --ink-60: rgb(18 18 16 / 0.6);
+  --ink-30: rgb(18 18 16 / 0.3);
+  --ink-10: rgb(18 18 16 / 0.1);
+  --white-80: rgb(255 255 255 / 0.8);
+  --white-20: rgb(255 255 255 / 0.2);
+
+  /* ---------- 2. Semantic color ---------- */
+
+  /* Backgrounds */
+  --color-bg-page: var(--stone-100);
+  --color-bg-surface: var(--stone-50);
+  --color-bg-surface-raised: var(--stone-0);
+  --color-bg-sunken: var(--stone-200);
+  --color-bg-muted: var(--stone-300);
+  --color-bg-brand: var(--olive-500);
+  --color-bg-brand-subtle: var(--olive-50);
+  --color-bg-inverse: var(--olive-900);
+  --color-bg-scrim: var(--ink-60);
+  --color-bg-glass: var(--ink-30);
+
+  /* Text */
+  --color-text-primary: var(--stone-900);
+  --color-text-secondary: var(--stone-600);
+  --color-text-muted: var(--stone-500);
+  --color-text-placeholder: var(--stone-600);
+  --color-text-brand: var(--olive-600);
+  --color-text-brand-strong: var(--olive-700);
+  --color-text-on-brand: var(--stone-0);
+  --color-text-on-image: var(--stone-0);
+  --color-text-inverse: var(--stone-100);
+  --color-text-decorative: var(--stone-200);
+  --color-text-success: var(--green-700);
+  --color-text-error: var(--red-700);
+  --color-text-warning: var(--amber-700);
+
+  /* Borders */
+  --color-border-subtle: var(--stone-200);
+  --color-border-default: var(--stone-300);
+  --color-border-strong: var(--stone-500);
+  --color-border-input: var(--stone-500);
+  --color-border-input-hover: var(--stone-700);
+  --color-border-brand: var(--olive-500);
+  --color-border-focus: var(--olive-600);
+  --color-border-error: var(--red-500);
+
+  /* Icons */
+  --color-icon-primary: var(--stone-900);
+  --color-icon-secondary: var(--stone-600);
+  --color-icon-brand: var(--olive-600);
+  --color-icon-on-brand: var(--stone-0);
+
+  /* Actions */
+  --color-action-primary-bg: var(--olive-500);
+  --color-action-primary-bg-hover: var(--olive-600);
+  --color-action-primary-bg-pressed: var(--olive-700);
+  --color-action-primary-fg: var(--stone-0);
+  --color-action-secondary-bg: var(--stone-0);
+  --color-action-secondary-bg-hover: var(--olive-50);
+  --color-action-secondary-bg-pressed: var(--olive-100);
+  --color-action-secondary-fg: var(--olive-700);
+  --color-action-ghost-fg: var(--olive-600);
+  --color-action-ghost-bg-hover: var(--olive-50);
+  --color-action-disabled-bg: var(--stone-200);
+  --color-action-disabled-fg: var(--stone-500);
+
+  /* Feedback */
+  --color-feedback-success-bg: var(--green-100);
+  --color-feedback-success-icon: var(--green-500);
+  --color-feedback-error-bg: var(--red-100);
+  --color-feedback-error-icon: var(--red-500);
+  --color-feedback-warning-bg: var(--amber-100);
+  --color-feedback-warning-icon: var(--amber-500);
+
+  /* ---------- Typography ---------- */
+
+  --font-display: "Clash Display", "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Size, line height, tracking. Mobile / Tablet / Desktop px in comments. */
+  --text-hero: clamp(2.5rem, 1.444rem + 4.507vw, 5.5rem);        /* 40 / 58 / 88 */
+  --leading-hero: 1.02;
+  --tracking-hero: -0.03em;
+
+  --text-backdrop: clamp(3.5rem, 1.916rem + 6.761vw, 8rem);      /* 56 / 83 / 128 */
+  --leading-backdrop: 0.9;
+  --tracking-backdrop: -0.03em;
+
+  --text-h1: clamp(2.5rem, 1.972rem + 2.254vw, 4rem);            /* 40 / 49 / 64 */
+  --leading-h1: 1.06;
+  --tracking-h1: -0.02em;
+
+  --text-h2: clamp(2rem, 1.648rem + 1.502vw, 3rem);              /* 32 / 38 / 48 */
+  --leading-h2: 1.12;
+  --tracking-h2: -0.015em;
+
+  --text-h3: clamp(1.5rem, 1.324rem + 0.751vw, 2rem);            /* 24 / 27 / 32 */
+  --leading-h3: 1.25;
+  --tracking-h3: -0.01em;
+
+  --text-h4: clamp(1.25rem, 1.162rem + 0.376vw, 1.5rem);         /* 20 / 22 / 24 */
+  --leading-h4: 1.33;
+  --tracking-h4: 0em;
+
+  --text-body-lg: clamp(1.125rem, 1.081rem + 0.188vw, 1.25rem);  /* 18 / 19 / 20 */
+  --leading-body-lg: 1.6;
+
+  --text-body: 1rem;                                             /* 16 */
+  --leading-body: 1.625;
+
+  --text-body-sm: 0.875rem;                                      /* 14 */
+  --leading-body-sm: 1.57;
+
+  --text-label: clamp(0.9375rem, 0.915rem + 0.094vw, 1rem);      /* 15 / 15.4 / 16 */
+  --leading-label: 1.25;
+
+  --text-caption: 0.75rem;                                       /* 12 */
+  --leading-caption: 1.33;
+
+  --measure: 68ch;
+  --measure-narrow: 52ch;
+
+  /* ---------- Space (4px base) ---------- */
+
+  --space-0: 0;
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-20: 5rem;    /* 80 */
+  --space-24: 6rem;    /* 96 */
+  --space-36: 9rem;    /* 144 */
+
+  /* ---------- Layout (responsive) ---------- */
+
+  --section-y: clamp(4rem, 2.239rem + 7.512vw, 9rem);            /* 64 / 94 / 144 */
+  --block-lg: clamp(2rem, 1.648rem + 1.502vw, 3rem);             /* 32 / 38 / 48 */
+  --block-md: clamp(1.25rem, 1.162rem + 0.376vw, 1.5rem);        /* 20 / 22 / 24 */
+  --block-sm: var(--space-4);                                    /* 16 */
+  --block-xs: var(--space-2);                                    /* 8 */
+  --inset-lg: clamp(1.25rem, 1.162rem + 0.376vw, 1.5rem);        /* 20 / 22 / 24 */
+  --inset-md: var(--space-4);                                    /* 16 */
+  --inset-sm: var(--space-2);                                    /* 8 */
+  --page-margin: clamp(1.25rem, 11.643vw - 1.479rem, 9rem);      /* 20 / 66 / 144 */
+  --gutter: clamp(1rem, 0.824rem + 0.751vw, 1.5rem);             /* 16 / 19 / 24 */
+  --container-max: 90rem;                                        /* 1440 */
+
+  /* Breakpoints, for reference (CSS variables cannot be used in media queries):
+     mobile up to 640px, tablet 641 to 1024px, desktop from 1025px. */
+
+  /* ---------- Shape ---------- */
+
+  --radius-none: 0;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 999px;
+
+  --radius-control: var(--radius-md);  /* buttons, inputs */
+  --radius-card: var(--radius-xl);     /* cards, panels */
+  --radius-media: var(--radius-2xl);   /* photographs */
+  --radius-chip: var(--radius-full);   /* chips, pills */
+
+  /* ---------- Elevation ---------- */
+
+  --shadow-card: 0 8px 24px -8px var(--ink-10);
+  --shadow-raised: 0 24px 48px -20px var(--ink-30);
+  --blur-glass: 16px;
+
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --focus-color: var(--color-border-focus);
+
+  /* ---------- Motion ---------- */
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+  --duration-reveal: 800ms;
+
+  /* ---------- Layers ---------- */
+
+  --z-raised: 1;
+  --z-sticky: 40;
+  --z-nav: 50;
+  --z-overlay: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-reveal: 0.01ms;
+  }
+}

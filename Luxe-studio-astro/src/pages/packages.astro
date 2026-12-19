@@ -1,35 +1,46 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import Faq from "../components/home-page/Faq";
-import ContactUs from "../components/home-page/ContactUs";
-import PhotoHeader from "../components/PhotoHeader";
-import Packages from "../components/packages/Packages";
-import siteData from "../data/siteData.json";
-import jsonLDGenerator from "../js/jsonLD";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Faq from "../components/Faq.astro";
+import Process from "../components/Process.astro";
+import Areas from "../components/Areas.astro";
+import Filmstrip from "../components/Filmstrip.astro";
+import Cta from "../components/Cta.astro";
+import { services } from "../data/content.js";
+import { photo, widthsFor, QUALITY } from "../data/images.js";
+import cover from "../assets/photos/cover-couple.jpg";
+import event from "../assets/photos/event.jpg";
 
-const seoTitle = "Photography & Videography Packages - Luxe Studios";
-const seoDescription = "Explore Luxe Studios' premium wedding photography, cinematic videography, and professional portrait services. Book your session today!";
-const seoImage = "/assets/luxe-studios-banner.jpg";
-const seoURL = import.meta.env.SITE + "/packages";
-
-const jsonLD = jsonLDGenerator({
-  type: "website",
-  url: seoURL,
-});
+const images = {
+  "wedding-package": photo("khaled", "khaled2"),
+  "couple-package": photo("niki", "niki16"),
+  "event-package": { src: event, alt: "Guests and lights at an event" },
+  "portrait-package": photo("niki", "niki7"),
+};
 ---
-
-<Layout title={seoTitle} description={seoDescription} image={seoImage} url={seoURL} jsonLD={jsonLD}>
-  <Navbar client:load />
-  <PhotoHeader image='/assets/portfolio-cover-2.jpg'>
-    <h1 class="text-[1.5rem] leading-10 md:text-[3rem] md:bottom-6 text-white absolute bottom-0 px-[5vw] md:px-[10vw]">
-      Luxe Studios – Premium Photography & Videography Services
-    </h1>
-  </PhotoHeader>
-
-  <Packages />
-  <ContactUs client:idle/>
-  <Faq client:idle />
-  <Footer />
+<Layout title="Wedding Photography & Videography Services, BC & Alberta | Luxe Studios" description="Wedding photo and film coverage, engagement shoots, events and portraits across BC and Alberta. Ask us for a quote for your date." image={cover}>
+  <PageHero image={cover} title="Photography and film, from one team" intro="Weddings, couples, events and portraits. Every booking gets a quote built around your day." />
+  <section class="section container stack">
+    {services.map((s) => (
+      <div class="feature" id={s.id}>
+        <Image src={images[s.id].src} alt={images[s.id].alt} widths={widthsFor(images[s.id].src)} quality={QUALITY} sizes="(max-width: 768px) 90vw, 40vw" />
+        <div class="feature__body">
+          <h2 class="t-h2">{s.title}</h2>
+          <p class="lede">{s.text}</p>
+          {s.price && <p class="t-h4">From {s.price}</p>}
+          <ul class="ticks">{s.items.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
+          <a class="btn btn--primary btn--lg" href="/contact-us/#inquiry">Ask for a quote</a>
+        </div>
+      </div>
+    ))}
+  </section>
+  <section class="section">
+    <Filmstrip offset={5} />
+  </section>
+  <Process />
+  <Areas />
+  <Faq />
+  <Cta />
 </Layout>

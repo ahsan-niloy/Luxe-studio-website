@@ -1,48 +1,19 @@
-# Astro Starter Kit: Basics
+# Luxe Studios website
 
-```sh
-npm create astro@latest -- --template basics
-```
+Static Astro site. Design rules are in `DESIGN.md`.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+    npm install
+    npm run dev       # local preview
+    npm run build     # output in dist/
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Editing
+- Business details, WhatsApp number, menu: `src/data/site.js`
+- FAQ, services, starting prices, testimonials: `src/data/content.js`
+- Galleries: `src/data/galleries.js`, photos in `src/assets/galleries/<slug>/`
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+## Deploying (Hostinger)
+Upload the contents of `dist/`, including the hidden `.htaccess` file.
+`api/inquiry.php` emails the form to the studio. Create an `info@luxestudios.ca`
+mailbox (or change `FROM` in that file), then send a test from the live site.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Videos in `public/video/` are too large for git and are not committed. Keep a copy, and upload them with `dist/`.

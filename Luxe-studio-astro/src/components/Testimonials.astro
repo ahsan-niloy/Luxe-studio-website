@@ -1,0 +1,17 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { testimonials } from "../data/content.js";
+---
+{testimonials.length > 0 && (
+  <section class="section container">
+    <SectionHeading title="In their words" backdrop="Kind words" />
+    <div class="quotes">
+      {testimonials.map((t) => (
+        <figure class="quote">
+          <blockquote class="testimonial__quote">{t.quote}</blockquote>
+          <figcaption class="testimonial__by"><span class="testimonial__name">{t.name}</span><span class="testimonial__meta">{t.detail}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}

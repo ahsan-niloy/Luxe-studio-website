@@ -1,0 +1,15 @@
+---
+import { Image } from "astro:assets";
+import { photo, widthsFor, QUALITY } from "../data/images.js";
+const { pick, line, meta = "", position = "center" } = Astro.props;
+const p = photo(...pick);
+---
+<section class="section">
+  <div class="band on-image">
+    <Image src={p.src} alt={p.alt} widths={widthsFor(p.src)} quality={QUALITY} sizes="100vw" style={`object-position:${position}`} />
+    <div class="container band__body">
+      <p class="t-h2">{line}</p>
+      {meta && <p>{meta}</p>}
+    </div>
+  </div>
+</section>

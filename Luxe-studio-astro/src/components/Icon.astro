@@ -1,0 +1,4 @@
+---
+const { name, size = "" } = Astro.props;
+---
+<svg class:list={["icon", size && `icon--${size}`]} aria-hidden="true"><use href={`/icons.svg#i-${name}`}></use></svg>

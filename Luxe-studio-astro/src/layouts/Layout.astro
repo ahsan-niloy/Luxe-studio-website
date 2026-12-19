@@ -1,82 +1,76 @@
 ---
-import { AstroFont } from "astro-font";
-import { join } from "node:path";
-import "../components/index.css";
+import { getImage } from "astro:assets";
+import "../styles/tokens.css";
+import "../styles/components.css";
+import "../styles/site.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site.js";
+import heroWide from "../assets/photos/hero-wide.jpg";
 
-const { title, description, url, image, jsonLD, robots } = Astro.props;
+const { title, description, image = heroWide, overlay = false, noindex = false, stickyCta = true, jsonLd = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpg" });
+const ogUrl = new URL(og.src, Astro.site).href;
+
+const business = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": new URL("/#business", Astro.site).href,
+  name: site.name,
+  description: "Wedding photography and videography studio based in Kamloops, serving British Columbia and Alberta.",
+  url: new URL("/", Astro.site).href,
+  logo: new URL("/favicon.svg", Astro.site).href,
+  image: ogUrl,
+  telephone: site.phone,
+  email: site.email,
+  address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, addressCountry: "CA" },
+  areaServed: ["British Columbia", "Alberta"].map((name) => ({ "@type": "AdministrativeArea", name })),
+  sameAs: [site.instagram, site.facebook],
+};
+const ld = JSON.stringify([business, ...jsonLd]).replace(/</g, "\\u003c");
+const gtm = `if(location.hostname==="luxestudios.ca"){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','${site.gtm}')}`;
 ---
-
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="generator" content={Astro.generator} />
-		
-		<!-- SEO Meta Tags -->
-		<title>{title}</title>
-		<meta name="description" content={description} />
-		<link rel="canonical" href={url} />
-
-		<!-- Open Graph / Facebook -->
-		<meta property="og:site_name" content="Luxe Studios" />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:url" content={url} />
-		<meta property="og:image" content={image} />
-		<meta property="og:image:alt" content="Luxe Studios Wedding Photography" />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="600" />
-
-		<!-- Twitter Card -->
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={description} />
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:image" content={image} />
-		<meta name="twitter:image:alt" content="Luxe Studios Wedding Photography" />
-
-		<!-- Robots -->
-		{robots && <meta name="robots" content="noindex, nofollow" />}
-
-		<!-- Favicon -->
-		<link rel="icon" type="image/svg+xml" href="/assets/final-logo.svg" />
-
-		<!-- Fonts -->
-		<AstroFont
-		  config={[
-		    {
-		      name: "ClashDisplay",
-		      src: [
-		        { style: 'normal', weight: '400', path: join(process.cwd(), 'public', 'fonts', 'ClashDisplay-Regular.woff2') },
-		        { style: 'medium', weight: '500', path: join(process.cwd(), 'public', 'fonts', 'ClashDisplay-Medium.woff2') },
-		        { style: 'light', weight: '300', path: join(process.cwd(), 'public', 'fonts', 'ClashDisplay-Light.woff2') },
-		        { style: 'semi-bold', weight: '600', path: join(process.cwd(), 'public', 'fonts', 'ClashDisplay-Semibold.woff2') },
-		        { style: 'bold', weight: '700', path: join(process.cwd(), 'public', 'fonts', 'ClashDisplay-Bold.woff2') },
-		      ],
-		      preload: false,
-		      display: "swap",
-		      selector: "body",
-		      fallback: "sans-serif",
-		    },
-		  ]}
-		/>
-
-		<!-- JSON-LD for SEO -->
-		<Fragment set:html={jsonLD} />
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f0eee8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={ld} />
+    <script is:inline set:html={gtm} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header overlay={overlay} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    {stickyCta && (
+      <div class="sticky-cta" data-sticky-cta>
+        <a class="btn btn--primary btn--lg btn--block" href="/contact-us/#inquiry">Check availability</a>
+        {site.whatsapp && <a class="btn btn--secondary btn--lg" href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a>}
+      </div>
+    )}
+    <script>
+      import "../scripts/site.js";
+    </script>
+  </body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-  @tailwind base;
-  @tailwind components;
-  @tailwind utilities;
-</style>

@@ -1,0 +1,11 @@
+---
+const { title, backdrop = title, intro = "", align = "start", level = 2 } = Astro.props;
+const Tag = `h${level}`;
+---
+<div class:list={["section-heading", align !== "start" && `section-heading--${align}`]}>
+  <div class="section-heading__stack">
+    <span class="section-heading__backdrop" aria-hidden="true">{backdrop}</span>
+    <Tag class="section-heading__title">{title}</Tag>
+  </div>
+  {intro && <p class="section-heading__intro">{intro}</p>}
+</div>

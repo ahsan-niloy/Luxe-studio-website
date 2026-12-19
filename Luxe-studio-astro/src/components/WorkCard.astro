@@ -1,0 +1,15 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { coverOf, widthsFor, QUALITY } from "../data/images.js";
+const { gallery } = Astro.props;
+const cover = coverOf(gallery);
+---
+<a class="work-card" href={`/our-work/${gallery.slug}/`}>
+  <Image src={cover.src} alt="" widths={widthsFor(cover.src)} quality={QUALITY} sizes="(max-width: 640px) 100vw, 50vw" />
+  <span class="chip chip--glass work-card__tag">{gallery.type}</span>
+  <span class="work-card__body">
+    <span class="work-card__title t-h3">{gallery.name}</span>
+    <span class="work-card__meta"><span>{gallery.location}</span><Icon name="arrow-up-right" /></span>
+  </span>
+</a>

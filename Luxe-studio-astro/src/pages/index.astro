@@ -1,71 +1,147 @@
 ---
-import Navbar from '../components/Navbar';
-import Header from '../components/home-page/Header';
-import TextSection from "../components/home-page/TextSection";
-import OurEvent from "../components/home-page/OurEvent";
-import OurService from "../components/home-page/OurService";
-import Celebrate from "../components/home-page/Celebrate";
-import NiceWords from "../components/home-page/NiceWords";
-import Footer from '../components/Footer';
-import Layout from '../layouts/Layout.astro';
-import { Image } from 'astro:assets';
-import Faq from '../components/home-page/Faq';
-import ContactUs from '../components/home-page/ContactUs';
+import { getImage, Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import WorkCard from "../components/WorkCard.astro";
+import PhotoWall from "../components/PhotoWall.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Faq from "../components/Faq.astro";
+import Cta from "../components/Cta.astro";
+import Band from "../components/Band.astro";
+import Filmstrip from "../components/Filmstrip.astro";
+import Process from "../components/Process.astro";
+import Areas from "../components/Areas.astro";
+import { published, photo, widthsFor, QUALITY } from "../data/images.js";
+import { services } from "../data/content.js";
+import { site } from "../data/site.js";
+import wide from "../assets/photos/hero-wide.jpg";
+import tall from "../assets/photos/hero-tall.jpg";
 
-import PortfolioImages from "../components/portfolio-page/PortfolioImages";
-import Button from '../components/Button';
-import siteData from "../data/siteData.json";
-import jsonLDGenerator from "../js/jsonLD";
-
-// Dynamically import all images from the folder
-const images = import.meta.glob("../assets/portfolio-peek/*.jpg", {
-  eager: true,
-});
-
-const imageArray = Object.entries(images).map(([path, module]) => ({
-  src: module.default,
-  alt: "Luxe Studios portfolio picture",
-}));
-
-const seoTitle = "Luxe Studios - Capturing Timeless Moments";
-const seoDescription = "Luxe Studios specializes in wedding photography, capturing love stories with elegance and creativity. Explore our portfolio and let us make your special day unforgettable.";
-const seoImage = "/assets/luxe-studios-banner.jpg";
-const seoURL = import.meta.env.SITE;
-
-const jsonLD = jsonLDGenerator({
-  type: "website",
-  url: seoURL,
-});
+const desktop = await getImage({ src: wide, widths: [960, 1500], format: "webp", quality: 92 });
+const phone = await getImage({ src: tall, widths: [390, 540], format: "webp", quality: 92 });
+const trio = [["renil-cathrine", "engagement-41"], ["sachin-shivani", "K_T05524"], ["anmol", "DSC03908"]].map(([g, k]) => photo(g, k));
+const tiles = { "wedding-package": ["sachin-shivani", "K_T04052"], "couple-package": ["renil-cathrine", "K_T00093"], "event-package": ["renil-cathrine", "engagement-14"], "portrait-package": ["niki", "niki12"] };
+const featured = ["K_T05571", "K_T05414", "K_T04143"].map((k) => photo("sachin-shivani", k));
+const picks = [["niki", "niki13"], ["anmol", "DSC04152"], ["khaled", "khaled2"], ["niki", "niki2"], ["anmol", "anmol14"], ["niki", "niki5"], ["khaled", "khaled4"], ["niki", "niki27"]].map(([g, k]) => photo(g, k));
 ---
-
-<Layout title={seoTitle} description={seoDescription} image={seoImage} url={seoURL} jsonLD={jsonLD}>
-  <Navbar client:load />
-  <Header />
-  <TextSection />
-  <OurEvent client:load />
-  <OurService />
-
-  <div>
-    <PortfolioImages>
-      <div>
-        {imageArray.map((image, index) => (
-          <Image
-            src={image.src}
-            alt={image.alt}
-            loading="lazy"
-            class="w-full mb-4 rounded-xl"
-          />
-        ))}
+<Layout
+  title="Wedding Photographer & Videographer in BC & Alberta | Luxe Studios"
+  description="Luxe Studios offers wedding photography and film across BC and Alberta, based in Kamloops. Weddings, engagements, events and portraits."
+  overlay
+>
+  <section class="hero on-image">
+    <picture>
+      <source media="(min-width: 768px)" srcset={desktop.srcSet.attribute} sizes="100vw" />
+      <img src={phone.src} srcset={phone.srcSet.attribute} sizes="100vw" width="540" height="960" alt="A couple walking together in the open air" fetchpriority="high" />
+    </picture>
+    <div class="container hero__content">
+      <h1 class="t-hero">Wedding photography and film across {site.serves}</h1>
+      <p class="t-body-lg">Crafting beautiful wedding memories, in photographs and on screen.</p>
+      <div class="actions actions--center">
+        <a class="btn btn--primary btn--lg" href="/contact-us/#inquiry"><Icon name="calendar" />Check availability</a>
+        <a class="btn btn--secondary btn--lg" href="/portfolio/"><Icon name="camera" />See our work</a>
       </div>
-    </PortfolioImages>
-    <div class="grid place-content-center mt-[-2rem] ">
-      <Button className='text-[1.5rem]' btnLink='/portfolio'>See More</Button>
     </div>
-  </div>
+  </section>
 
-  <Celebrate />
-  <NiceWords client:idle />
-  <Faq client:idle />
-  <ContactUs client:idle />
-  <Footer />
+  <section class="section container memories">
+    <h2 class="memories__line">Transforming your wedding day into <span class="memories__big">Timeless memories</span></h2>
+    <div class="arches">
+      {trio.map((p) => <Image src={p.src} alt={p.alt} widths={widthsFor(p.src)} quality={QUALITY} sizes="(max-width: 640px) 33vw, 28vw" />)}
+    </div>
+  </section>
+
+  <section class="section container stack">
+    <SectionHeading title="Recent work" backdrop="Our work" intro="Weddings, proposals and couple sessions we have photographed." />
+    <div class="cards">
+      {published.map((g) => <WorkCard gallery={g} />)}
+      <a class="work-card" href="/portfolio/">
+        <Image src={photo("sachin-shivani", "K_T05692").src} alt="" widths={widthsFor(photo("sachin-shivani", "K_T05692").src)} quality={QUALITY} sizes="(max-width: 640px) 90vw, 30vw" />
+        <span class="work-card__body"><span class="work-card__title t-h3">See everything</span><span class="work-card__meta"><span>The full portfolio</span><Icon name="arrow-up-right" /></span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="container split split--middle">
+      <div class="collage">
+        {featured.map((p) => <Image src={p.src} alt={p.alt} widths={widthsFor(p.src)} quality={QUALITY} sizes="(max-width: 860px) 70vw, 34vw" />)}
+      </div>
+      <div class="stack">
+        <SectionHeading title="Sachin and Shivani, by the lake" backdrop="A wedding" />
+        <p class="lede">Portraits among the pines, a ceremony under a flower arch and the last light on the dock.</p>
+        <p><a class="btn btn--primary btn--lg" href="/our-work/sachin-shivani/">See the whole day<Icon name="arrow-right" /></a></p>
+      </div>
+    </div>
+    <figure class="container film">
+      <div class="film__frame" data-film>
+        <video controls preload="none" playsinline poster="/video/sachin-shivani-poster.jpg" width="1920" height="1080" aria-label="Sachin and Shivani wedding film, with subtitles">
+          <source src="/video/sachin-shivani-720.mp4" type="video/mp4" media="(max-width: 768px)" />
+          <source src="/video/sachin-shivani-1080.mp4" type="video/mp4" />
+        </video>
+        <button class="film__cover" type="button" data-film-play aria-label="Play Sachin and Shivani’s wedding film, 3 minutes 40 seconds" hidden>
+          <span class="film__play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z" /></svg>
+          </span>
+          <span class="film__text">
+            <span class="film__title">Watch their wedding film</span>
+            <span class="film__meta">Sachin &amp; Shivani · 3:40</span>
+          </span>
+        </button>
+      </div>
+    </figure>
+  </section>
+
+  <Band pick={["sachin-shivani", "K_T04000"]} line="Vows by the water, and everyone you love in the frame" />
+
+  <section class="section container stack">
+    <SectionHeading title="What we shoot" backdrop="Our service" />
+    <ul class="services">
+      {services.map((sv, i) => {
+        const p = photo(...tiles[sv.id]);
+        return (
+          <li>
+            <a href={`/packages/#${sv.id}`}>
+              <span class="services__num" aria-hidden="true">0{i + 1}</span>
+              <div><h3>{sv.title}</h3><p>{sv.text}</p></div>
+              <Image src={p.src} alt="" widths={widthsFor(p.src)} quality={QUALITY} sizes="(max-width: 640px) 80vw, 17rem" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="section container stack">
+    <SectionHeading title="Favourite moments" backdrop="Moments" intro="A few favourite frames." />
+    <PhotoWall photos={picks} />
+    <div class="actions actions--center"><a class="btn btn--secondary btn--lg" href="/portfolio/">View the portfolio<Icon name="arrow-right" /></a></div>
+  </section>
+
+  <section class="section">
+    <Filmstrip offset={1} />
+  </section>
+
+  <Process />
+  <Areas />
+
+  <section class="section container">
+    <div class="split split--middle">
+      <div class="stack">
+        <SectionHeading title="Celebrate every moment" backdrop="Celebrate" />
+        <p class="lede">Let us make your special day extraordinary with personal, unhurried wedding coverage, in photographs and on film.</p>
+        <p><a class="btn btn--primary btn--lg" href="/about-us/">Meet the team</a></p>
+      </div>
+      <div class="overlap">
+        <Image src={photo("niki", "niki3").src} alt="Nikki riding on Ryan’s back across a golden field" widths={widthsFor(photo("niki", "niki3").src)} quality={QUALITY} sizes="(max-width: 860px) 170vw, 72vw" />
+        <div class="overlap__note"><strong>Photo + film</strong><span>One team for both</span><hr /><strong>6 weeks</strong><span>to your finished gallery</span></div>
+      </div>
+    </div>
+  </section>
+
+  <Testimonials />
+  <Band pick={["renil-cathrine", "K_T00691"]} line="Your story, told the way it felt" position="center 40%" />
+  <Faq />
+  <Cta />
 </Layout>

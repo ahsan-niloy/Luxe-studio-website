@@ -1,0 +1,25 @@
+---
+import { widthsFor, QUALITY } from "../data/images.js";
+import { Image, getImage } from "astro:assets";
+import Icon from "./Icon.astro";
+const { photos } = Astro.props;
+const items = await Promise.all(
+  photos.map(async (p) => ({ ...p, full: (await getImage({ src: p.src, width: Math.min(2400, p.src.width), format: "webp", quality: 90 })).src })),
+);
+---
+<ul class="wall">
+  {items.map((p) => (
+    <li>
+      <a href={p.full} data-lightbox data-alt={p.alt}>
+        <Image src={p.src} alt={p.alt} widths={widthsFor(p.src)} quality={QUALITY} sizes="(max-width: 640px) 50vw, (max-width: 1100px) 34vw, 26vw" />
+      </a>
+    </li>
+  ))}
+</ul>
+<dialog class="lightbox on-image" data-lightbox-dialog aria-label="Photo viewer">
+  <img data-lightbox-img alt="" />
+  <p class="lightbox__count" data-lightbox-count aria-live="polite"></p>
+  <button class="lightbox__btn lightbox__close" type="button" data-lightbox-close aria-label="Close"><Icon name="close" /></button>
+  <button class="lightbox__btn lightbox__prev" type="button" data-lightbox-step="-1" aria-label="Previous photo"><Icon name="chevron-right" /></button>
+  <button class="lightbox__btn lightbox__next" type="button" data-lightbox-step="1" aria-label="Next photo"><Icon name="chevron-right" /></button>
+</dialog>

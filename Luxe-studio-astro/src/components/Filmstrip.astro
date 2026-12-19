@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+import { published, galleryPhotos, widthsFor, QUALITY } from "../data/images.js";
+const { offset = 0, rounds = 3, label = "Photos from our couples" } = Astro.props;
+// One photo from each couple in turn, so neighbours are never from the same shoot.
+const sets = published.map((g) => ({ slug: g.slug, photos: galleryPhotos(g) }));
+const items = Array.from({ length: rounds }, (_, r) =>
+  sets.map(({ slug, photos }, i) => ({ ...photos[(offset + r * 7 + i * 3) % photos.length], href: `/our-work/${slug}/` })),
+).flat();
+---
+<div class="ribbon" data-ribbon>
+  <div class="ribbon__window">
+    <div class="ribbon__track">
+      {[false, true].map((copy) => (
+        <ul class="ribbon__set" aria-hidden={copy ? "true" : undefined} aria-label={copy ? undefined : label}>
+          {items.map((p) => (
+            <li><a href={p.href} tabindex={copy ? -1 : undefined}><Image src={p.src} alt={copy ? "" : p.alt} loading="eager" fetchpriority="low" widths={widthsFor(p.src)} quality={QUALITY} sizes={`(max-width: 640px) ${Math.round((256 * p.src.width) / p.src.height)}px, ${Math.round((448 * p.src.width) / p.src.height)}px`} /></a></li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+  <button class="btn btn--ghost ribbon__toggle" type="button" data-ribbon-toggle aria-pressed="false">Pause photos</button>
+</div>
