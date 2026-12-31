@@ -1,11 +1,11 @@
 import gsap from "gsap";
 // Import your images
-import image1 from "../Asset/1.jpg";
-import image2 from "../Asset/2.jpg";
-import image3 from "../Asset/3.jpg";
-import image4 from "../Asset/4.jpg";
-import image5 from "../Asset/5.jpg";
-import image6 from "../Asset/6.jpg";
+const image1 = new URL("../Asset/1.jpg", import.meta.url).href;
+const image2 = new URL("../Asset/2.jpg", import.meta.url).href;
+const image3 = new URL("../Asset/3.jpg", import.meta.url).href;
+const image4 = new URL("../Asset/4.jpg", import.meta.url).href;
+const image5 = new URL("../Asset/5.jpg", import.meta.url).href;
+const image6 = new URL("../Asset/6.jpg", import.meta.url).href;
 
 // Store them in an array
 const images = [image1, image2, image3, image4, image5, image6];

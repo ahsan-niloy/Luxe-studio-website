@@ -3,10 +3,10 @@ import { defineConfig } from 'astro/config';
 
 import react from '@astrojs/react';
 
-import tailwind from '@astrojs/tailwind';
 import mdx from '@astrojs/mdx';
 
 // https://astro.build/config
+// Tailwind CSS is loaded through postcss.config.mjs
 export default defineConfig({
-  integrations: [react(), tailwind(), mdx()]
+  integrations: [react(), mdx()]
 });
